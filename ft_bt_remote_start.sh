@@ -18,9 +18,11 @@ BDADDR=`hciconfig hci0 | grep Address | cut -d' ' -f 3`
 OID=`echo $BDADDR | cut -d':' -f 1-3`
 if [ "$OID" != "10:45:F8" ]; then
     MANU=`hciconfig hci0 -a | grep "Manufacturer" | cut -d'(' -f2 | cut -d')' -f1`
-    if [ "$MANU" = "15" ]; then
-	echo "Adjusting BDADDR on Broadcom chipset ..." 
-	# this is a broadcom chip and the address doesn't match
+    if [ "$MANU" = "15" ] || [ "$MANU" = "305" ]; then
+	echo "Adjusting BDADDR on Broadcom/Cypress chipset ..." 
+    # on newer(?) Raspberry Pi 3B+ boards the bluetooth/WLAN chip identifies itself as
+	# "Manufacturer: Cypress Semiconductor Corporation (305)"
+	# this is a Broadcom/Cypress chip and the address doesn't match
 	# the LNT range. Try to change the address
 	ID0=`echo $BDADDR | cut -d':' -f 4`
 	ID1=`echo $BDADDR | cut -d':' -f 5`
